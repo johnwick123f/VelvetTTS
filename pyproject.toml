@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "velvet-tts-lite"
+version = "0.7.0"
+description = "Concise TTS: ONNX INT8 CPU and Torch INT4 GPU"
+readme = "README.md"
+license-files = ["NOTICE"]
+requires-python = ">=3.10,<3.14"
+dependencies = ["onnxruntime>=1.32,<2", "numpy>=1.26", "sentencepiece>=0.2", "scipy>=1.5",
+                "wetext>=0.2.1,<0.3", "soundfile>=0.12", "tokenizers>=0.20", "av>=13", "pedalboard>=0.9",
+                "pocket-tts==4.0.1", "torch>=2.8,<2.9"]
+
+[dependency-groups]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["velvet_tts_lite", "velvet_tts_lite.models", "velvet_tts_lite.web", "velvet_tts_lite.csharp"]
+package-dir = {velvet_tts_lite = "."}
+
+[tool.ruff]
+line-length = 120
+
+[tool.pytest.ini_options]
+testpaths = ["../tests/lite"]
+pythonpath = [".."]
+
+[tool.setuptools.package-data]
+velvet_tts_lite = ["models/*.pt", "models/*.vtts", "models/*.vpack", "velvet_voices.vpack",
+                   "web/*.mjs", "web/package.json", "web/README.md",
+                   "csharp/*.cs", "csharp/*.csproj", "csharp/README.md"]
