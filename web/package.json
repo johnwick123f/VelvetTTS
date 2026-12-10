@@ -1,0 +1,9 @@
+{
+  "name": "velvet-tts-web",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./velvet.mjs",
+  "files": ["*.mjs", "README.md"],
+  "dependencies": {"onnxruntime-web": "1.31.1", "@sctg/sentencepiece-js": "1.3.3", "fflate": "0.8.2"},
+  "browser": {"fs": false, "module": false}
+}
